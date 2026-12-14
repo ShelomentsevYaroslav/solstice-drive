@@ -1,0 +1,80 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/circuit.tscn" id="1_map"]
+[ext_resource type="PackedScene" path="res://scenes/car.tscn" id="2_car"]
+[ext_resource type="PackedScene" path="res://scenes/chase_camera.tscn" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/lap_timer.gd" id="4_timer"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="5_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_coast"]
+sky_top_color = Color(0.065, 0.345, 0.715, 1)
+sky_horizon_color = Color(0.75, 0.905, 1.0, 1)
+sky_curve = 0.09
+ground_bottom_color = Color(0.29, 0.32, 0.42, 1)
+ground_horizon_color = Color(0.99, 0.844, 0.72, 1)
+sun_angle_max = 13.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_coast"]
+sky_material = SubResource("SkyMaterial_coast")
+
+[sub_resource type="Environment" id="Environment_coast"]
+background_mode = 2
+sky = SubResource("Sky_coast")
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.819, 1, 1)
+ambient_light_sky_contribution = 0.65
+ambient_light_energy = 0.76
+tonemap_mode = 3
+tonemap_exposure = 1.08
+tonemap_white = 5.2
+ssao_enabled = false
+ssao_radius = 1.0
+ssao_intensity = 1.85
+glow_enabled = true
+glow_intensity = 0.32
+glow_strength = 0.8
+glow_bloom = 0.011
+glow_hdr_threshold = 1.75
+fog_enabled = true
+fog_light_color = Color(0.702, 0.845, 0.98, 1)
+fog_light_energy = 0.95
+fog_sun_scatter = 0.15
+fog_density = 0.0011
+fog_sky_affect = 0.09
+
+[node name="SolsticeDrive" type="Node3D"]
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_coast")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-36, -44, 0)
+light_color = Color(1, 0.907, 0.809, 1)
+light_energy = 1.96
+light_angular_distance = 0.42
+shadow_enabled = true
+shadow_bias = 0.08
+shadow_normal_bias = 1.65
+shadow_blur = 1.15
+directional_shadow_max_distance = 118.0
+
+[node name="Circuit" parent="." instance=ExtResource("1_map")]
+
+[node name="Car" parent="." instance=ExtResource("2_car")]
+position = Vector3(0, 0.56, 111)
+
+[node name="ChaseCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_cam")]
+position = Vector3(0, 2.77, 117.05)
+rotation = Vector3(-0.16, 0, 0)
+target = NodePath("../Car")
+
+[node name="LapTimer" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("4_timer")
+car = NodePath("../Car")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="Overlay" node_paths=PackedStringArray("car", "timing") instance=ExtResource("5_hud")]
+car = NodePath("../../Car")
+timing = NodePath("../../LapTimer")

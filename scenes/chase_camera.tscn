@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/chase_camera.gd" id="1_cam"]
+
+[node name="ChaseCamera" type="Camera3D"]
+near = 0.06
+far = 1400.0
+current = true
+script = ExtResource("1_cam")

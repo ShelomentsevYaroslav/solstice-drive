@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/car_controller.gd" id="1_car"]
+[ext_resource type="PackedScene" path="res://scenes/driver_input.tscn" id="2_input"]
+[ext_resource type="PackedScene" path="res://scenes/car_visual.tscn" id="3_art"]
+[ext_resource type="PackedScene" path="res://scenes/engine_audio.tscn" id="4_audio"]
+[ext_resource type="PackedScene" path="res://scenes/tire_smoke.tscn" id="5_vfx"]
+
+[sub_resource type="PhysicsMaterial" id="Chassis_mat"]
+friction = 0.22
+bounce = 0.02
+
+[sub_resource type="BoxShape3D" id="Box_body"]
+size = Vector3(1.90, 0.54, 4.17)
+
+[sub_resource type="BoxShape3D" id="Box_roof"]
+size = Vector3(1.43, 0.47, 1.83)
+
+[node name="Car" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 1
+mass = 1280.0
+inertia = Vector3(1940, 2110, 745)
+physics_material_override = SubResource("Chassis_mat")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.162, 0)
+can_sleep = false
+continuous_cd = true
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.5
+script = ExtResource("1_car")
+
+[node name="Chassis" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.046, 0)
+shape = SubResource("Box_body")
+
+[node name="Roof" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.485, 0.145)
+shape = SubResource("Box_roof")
+
+[node name="FrontLeft" type="RayCast3D" parent="."]
+position = Vector3(-0.84, 0.18, -1.32)
+target_position = Vector3(0, -0.795, 0)
+
+[node name="FrontRight" type="RayCast3D" parent="."]
+position = Vector3(0.84, 0.18, -1.32)
+target_position = Vector3(0, -0.795, 0)
+
+[node name="RearLeft" type="RayCast3D" parent="."]
+position = Vector3(-0.84, 0.18, 1.32)
+target_position = Vector3(0, -0.795, 0)
+
+[node name="RearRight" type="RayCast3D" parent="."]
+position = Vector3(0.84, 0.18, 1.32)
+target_position = Vector3(0, -0.795, 0)
+
+[node name="Driver" parent="." instance=ExtResource("2_input")]
+
+[node name="Exterior" parent="." instance=ExtResource("3_art")]
+
+[node name="EngineAudio" parent="." instance=ExtResource("4_audio")]
+
+[node name="TireSmoke" parent="." instance=ExtResource("5_vfx")]

@@ -1,0 +1,7 @@
+.godot/
+*.uid
+*.tmp
+*.log
+.DS_Store
+/exports/
+/addons/godot-jolt/

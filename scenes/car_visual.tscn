@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/car_visual.gd" id="1_visual"]
+
+[sub_resource type="StandardMaterial3D" id="Wing_mat"]
+albedo_color = Color(0.06275,0.07843,0.12549,1)
+
+[sub_resource type="BoxMesh" id="Wing_mesh"]
+material = SubResource("Wing_mat")
+size = Vector3(2.12,0.048,0.218)
+
+[node name="Exterior" type="Node3D"]
+script = ExtResource("1_visual")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="WheelFL" type="Node3D" parent="."]
+position = Vector3(-0.84, -0.19, -1.32)
+
+[node name="WheelFR" type="Node3D" parent="."]
+position = Vector3(0.84, -0.19, -1.32)
+
+[node name="WheelRL" type="Node3D" parent="."]
+position = Vector3(-0.84, -0.19, 1.32)
+
+[node name="WheelRR" type="Node3D" parent="."]
+position = Vector3(0.84, -0.19, 1.32)
+
+[node name="Wing" type="MeshInstance3D" parent="Body"]
+position = Vector3(0,0.508,1.976)
+rotation = Vector3(-0.12,0,0)
+mesh = SubResource("Wing_mesh")

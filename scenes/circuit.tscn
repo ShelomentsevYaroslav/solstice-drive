@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/circuit.gd" id="1_circuit"]
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(358, 3.2, 628)
+
+[sub_resource type="StandardMaterial3D" id="Beach_mat"]
+albedo_color = Color(0.76078,0.62353,0.41569,1)
+
+[sub_resource type="BoxMesh" id="Beach_mesh"]
+material = SubResource("Beach_mat")
+size = Vector3(358,3.22,628)
+
+[node name="Circuit" type="StaticBody3D"]
+script = ExtResource("1_circuit")
+
+[node name="Ground" type="CollisionShape3D" parent="."]
+position = Vector3(125, -1.6, 0)
+shape = SubResource("Floor")
+
+[node name="Beach" type="MeshInstance3D" parent="."]
+position = Vector3(125,-1.62,0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("Beach_mesh")

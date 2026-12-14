@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/tire_smoke.gd" id="1_smoke"]
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 0.87, 1, 1, 1, 0.55, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_smoke"]
+gradient = SubResource("Gradient_smoke")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Smoke_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Texture_smoke")
+billboard_mode = 1
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.22
+
+[sub_resource type="QuadMesh" id="Smoke_mesh"]
+material = SubResource("Smoke_mat")
+size = Vector2(1.6, 1.6)
+
+[node name="TireSmoke" type="Node3D"]
+script = ExtResource("1_smoke")
+
+[node name="Left" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 66
+lifetime = 0.91
+mesh = SubResource("Smoke_mesh")
+cast_shadow = 0
+
+[node name="Right" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 66
+lifetime = 0.91
+mesh = SubResource("Smoke_mesh")
+cast_shadow = 0
